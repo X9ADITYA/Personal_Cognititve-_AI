@@ -6,9 +6,16 @@ from models.productivity_model import ProductivityModel
 from models.burnout_model import BurnoutModel
 from models.pattern_analyzer_model import PatternAnalyzer
 from models.recommendation_engine import RecommendationEngine
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Personal Cognitive Digital Twin")
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # allow all (for now)
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 # -----------------------------
 # Pydantic models for request validation
 # -----------------------------
