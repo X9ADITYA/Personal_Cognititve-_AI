@@ -70,6 +70,7 @@ recommendation_engine = RecommendationEngine()
 # -----------------------------
 @app.post("/analyze")
 def analyze_cognitive_data(request: CognitiveRequest):
+    
 
     # Forgetting
     revision_result = forgetting_model.analyze_revision_history(
@@ -96,6 +97,7 @@ def analyze_cognitive_data(request: CognitiveRequest):
     recommendations = recommendation_engine.generate_recommendations(
         revision_result, productivity_result, burnout_result, pattern_result
     )
+    
 
     # Consolidated response
     return {
@@ -105,3 +107,23 @@ def analyze_cognitive_data(request: CognitiveRequest):
         "study_patterns": pattern_result,
         "recommendations": recommendations
     }
+
+# -----------------------------
+# SESSION STORAGE (ADD THIS)
+# -----------------------------
+sessions_db = []
+
+
+# -----------------------------
+# SESSION ROUTES (ADD THIS)
+# -----------------------------
+
+@app.post("/sessions")
+def add_session(session: StudySession):
+    sessions_db.append(session.dict())
+    return {"message": "Session added successfully"}
+
+
+@app.get("/sessions")
+def get_sessions():
+    return sessions_db
